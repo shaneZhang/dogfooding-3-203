@@ -1,0 +1,62 @@
+data:
+  file_path: "data/sample.csv"
+  encoding: "utf-8"
+
+processing:
+  missing_values:
+    columns: null
+    method: "mean"
+    fill_value: null
+  
+  type_conversion:
+    date_column:
+      type: "datetime"
+      format: "%Y-%m-%d"
+    price_column:
+      type: "float"
+  
+  filter:
+    conditions:
+      price:
+        operator: ">"
+        value: 0
+    operator: "and"
+  
+  sort:
+    columns: ["date_column"]
+    ascending: true
+
+analysis:
+  descriptive: true
+  correlation: true
+  correlation_method: "pearson"
+
+visualization:
+  output_dir: "output/figures"
+  plots:
+    - type: "histogram"
+      column: "price"
+      bins: 20
+      title: "价格分布"
+      filename: "price_histogram.png"
+    
+    - type: "scatter"
+      x: "date_column"
+      y: "price"
+      title: "价格趋势"
+      filename: "price_trend.png"
+    
+    - type: "bar"
+      x: "category"
+      y: null
+      title: "类别分布"
+      filename: "category_bar.png"
+    
+    - type: "heatmap"
+      columns: null
+      title: "相关性热力图"
+      filename: "correlation_heatmap.png"
+
+report:
+  output_path: "output/analysis_report.txt"
+  include_correlation: true
