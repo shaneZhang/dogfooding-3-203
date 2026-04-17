@@ -1,0 +1,21 @@
+{
+  "app_name": "数据分析与可视化工具",
+  "version": "1.0",
+  "default_encoding": "utf-8",
+  "output_dir": "reports",
+  "chart_settings": {
+    "default_figsize": [10, 6],
+    "default_dpi": 100,
+    "style": "seaborn-v0_8",
+    "color_palette": "husl"
+  },
+  "analysis_settings": {
+    "default_correlation_method": "pearson",
+    "outlier_method": "iqr",
+    "significance_level": 0.05
+  },
+  "export_settings": {
+    "csv_encoding": "utf-8-sig",
+    "excel_engine": "openpyxl"
+  }
+}
